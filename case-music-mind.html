@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Carl Woods — applied AI, web development and systems integration portfolio."><title>Music Mind | Carl Woods</title><link rel="stylesheet" href="portfolio.css"><style>
+#portfolio-analytics-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:10;max-width:600px;margin:auto;padding:16px 18px;background:#fff;color:#152031;border:1px solid #d9e1e9;border-radius:10px;box-shadow:0 8px 32px #102b3f24;font:15px/1.5 system-ui,sans-serif}
+#portfolio-analytics-consent[hidden]{display:none}
+#portfolio-analytics-consent p{margin:0 0 12px}
+#portfolio-analytics-consent .analytics-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#portfolio-analytics-consent button,.portfolio-analytics-settings{font:inherit;cursor:pointer;color:#0b5877;background:#fff;border:1px solid #0b5877;border-radius:5px;padding:8px 12px}
+#portfolio-analytics-consent button:first-child{background:#0b5877;color:#fff}
+.portfolio-analytics-settings{padding:3px 8px;border:0;text-decoration:underline;margin-left:8px}
+</style>
+<script>
+/* Portfolio traffic measurement: no advertising, no enhanced measurement, opt-in only. */
+(() => {
+  const id = 'G-M99FEQ469T';
+  const key = 'carl-portfolio-analytics-preference-v1';
+  const cookiePath = '/carl-woods-portfolio/';
+  const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  let choice = null;
+  try { choice = localStorage.getItem(key); } catch {}
+  let started = false;
+  window['ga-disable-' + id] = true;
+  function setChoice(value) {
+    choice = value;
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  function startAnalytics() {
+    if (privacySignal || choice !== 'allow') return;
+    window['ga-disable-' + id] = false;
+    if (started) {
+      gtag('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      return;
+    }
+    started = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js', new Date());
+    let referrer = '';
+    try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch {}
+    gtag('config', id, {
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_prefix:'cwp', cookie_path:cookiePath, cookie_expires:5184000,
+      page_location:location.origin + location.pathname, page_referrer:referrer
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(tag);
+  }
+  function stopAnalytics() {
+    window['ga-disable-' + id] = true;
+    if (typeof window.gtag === 'function') gtag('consent', 'update', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    for (const name of ['cwp_ga','cwp_ga_M99FEQ469T']) {
+      document.cookie = name + '=; Max-Age=0; path=' + cookiePath + '; SameSite=Lax; Secure';
+    }
+  }
+  if (choice === 'allow' && !privacySignal) startAnalytics();
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.createElement('aside');
+    panel.id = 'portfolio-analytics-consent';
+    panel.setAttribute('aria-label', 'Optional visitor analytics');
+    panel.hidden = privacySignal || choice !== null;
+    const text = document.createElement('p');
+    text.textContent = 'Optional visitor analytics: Google Analytics estimates unique visitors and page views. No advertising tracking or raw IP addresses are stored by Google Analytics. Analytics cookies are set only if you allow them. ';
+    const info = document.createElement('a');
+    info.href = 'https://support.google.com/analytics/answer/6004245';
+    info.textContent = 'Privacy information';
+    info.target = '_blank'; info.rel = 'noopener noreferrer'; text.append(info);
+    const actions = document.createElement('div'); actions.className = 'analytics-actions';
+    const allow = document.createElement('button'); allow.type = 'button'; allow.textContent = 'Allow analytics';
+    const decline = document.createElement('button'); decline.type = 'button'; decline.textContent = 'No thanks';
+    allow.addEventListener('click', () => { setChoice('allow'); panel.hidden = true; startAnalytics(); });
+    decline.addEventListener('click', () => { setChoice('decline'); panel.hidden = true; stopAnalytics(); });
+    actions.append(allow, decline); panel.append(text, actions); document.body.append(panel);
+    const settings = document.createElement('button');
+    settings.type = 'button'; settings.className = 'portfolio-analytics-settings'; settings.textContent = 'Analytics preferences';
+    settings.addEventListener('click', () => {
+      if (privacySignal) { panel.hidden = false; allow.disabled = true; allow.textContent = 'Browser privacy preference honored'; }
+      else { panel.hidden = false; }
+      decline.focus();
+    });
+    document.querySelector('footer')?.append(settings);
+  });
+})();
+</script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="wrap nav"><a class="identity" href="index.html"><span class="mark">CW</span><span>Carl Woods<small>APPLIED AI &amp; SYSTEMS</small></span></a><nav aria-label="Primary navigation"><a href="index.html#work">Projects</a><a href="index.html#skills">Capabilities</a><a class="nav-contact" href="mailto:carlcancode@gmail.com">Contact <span aria-hidden="true">↗</span></a></nav></div></header><main id="main" class="wrap detail"><div class="breadcrumb"><a href="index.html#work">← All projects</a><span> / Case study 05</span></div><section class="detail-hero"><div><p class="eyebrow">DESKTOP SOFTWARE / APPLIED AI</p><h1>Music Mind</h1><p>Project-aware music production assistance with live audio metrics and scoped DAW controls.</p><ul class="tags"><li>Rust / Tauri</li><li>MCP gateway</li><li>FL Studio</li></ul></div></section><div class="detail-grid"><section class="detail-text"><h2>Project overview</h2><p><strong>Problem:</strong> Music production often requires moving between creative decisions, DAW controls and audio analysis tools. Music Mind brings prompt-driven production assistance and project context into an integrated desktop experience.</p><p><strong>My work:</strong> Developed a Rust-backed Tauri desktop app with a LibreChat-based interface and GPT-6-family model integration. A custom VST monitoring probe supplies project-aware audio metrics from FL Studio, including spectrum, dynamics, stereo scope, levels and phase correlation. The Mix view aggregates readings from multiple track probes.</p><p><strong>Architecture:</strong> Implemented loaded-plugin parameter discovery through a Python FL Studio controller and a scoped Rust MCP gateway. Instead of relying only on a fixed list of effects, the design reads exposed parameter names and values, supports AI-assisted interpretation, and constrains changes to qualified controls with approval and independent readback. A disposable test project verified a native effect parameter read, one approved edit, and persistence after save/reopen. The architecture also supports an editable notation-to-MIDI handoff via MuseScore. The goal is project-aware creative assistance, with the musician retaining control.</p><p><strong>Demonstration:</strong> The screenshots below show a real FL Studio session with the custom probe, the desktop Mix view reporting 25 connected probes, and the prompt-based chat interface. Universal plugin compatibility is not claimed.</p><ul class="tags"><li>Rust</li><li>Tauri</li><li>LibreChat</li><li>GPT-6</li><li>FL Studio</li><li>Custom VST</li><li>Python / MCP</li></ul></section><section class="detail-evidence" aria-label="Project evidence"><div class="proof-title"><h2>Product evidence</h2><p>Select an image to inspect the full-size screenshot.</p></div><div class="proof-grid"><figure class="proof"><a href="music-mind-mix.png" aria-label="Open full-size Music Mind Mix view"><img src="music-mind-mix.png" alt="Music Mind Mix view" loading="lazy"></a><figcaption>Actual Mix view: FL Studio tracks and 25 connected monitoring probes.</figcaption></figure><figure class="proof"><a href="music-mind-probe.png" aria-label="Open full-size Custom Music Mind VST inside FL Studio"><img src="music-mind-probe.png" alt="Custom Music Mind VST inside FL Studio" loading="lazy"></a><figcaption>Original FL Studio session showing the custom probe with active frequency spectrum, dynamics, stereo and level monitoring.</figcaption></figure><figure class="proof"><a href="music-mind-chat.png" aria-label="Open full-size Music Mind chat interface"><img src="music-mind-chat.png" alt="Music Mind chat interface" loading="lazy"></a><figcaption>LibreChat-based desktop chat with an AI-assisted mixing assignment and connected FL Studio project.</figcaption></figure><figure class="proof"><a href="music-mind-projects.png" aria-label="Open full-size Music Mind Project Desk"><img src="music-mind-projects.png" alt="Music Mind Project Desk showing linked FL Studio projects" loading="lazy"></a><figcaption>Project Desk: manage and link FL Studio projects, imports and reference tracks.</figcaption></figure></div></section></div><nav class="detail-next" aria-label="Project navigation"><a href="index.html#work">← Back to project gallery</a><a href="case-travel.html">Next: Costa Rica Travel Professionals ↗</a></nav></main><footer class="wrap footer"><span>Carl Woods · Merrillville, Indiana</span><a href="mailto:carlcancode@gmail.com">carlcancode@gmail.com</a><a href="https://www.linkedin.com/in/carl-woods/">LinkedIn ↗</a></footer></body></html>
