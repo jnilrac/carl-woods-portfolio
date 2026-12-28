@@ -9,3 +9,5 @@
 @media(min-width:761px){.featured .preview{aspect-ratio:2.2}.featured .project-copy{padding-top:14px}.hero-aside .principle small{font-size:12px}.hero-copy>p:not(.eyebrow){max-width:690px}}
 
 .project-copy{flex:1}.project-copy .tags{margin-bottom:0}.project-copy .summary{min-height:0}.card-bottom{padding:0 18px 12px}.card-bottom .case-link{border-top:0;padding-top:13px}.more .card-bottom{padding:0 14px 12px}.project-card .preview{border-radius:0}.project-card .number{top:auto;bottom:12px;left:12px}.preview .diagram{padding-top:14px}.featured .diagram-caption{padding-left:17px}@media(max-width:480px){.card-bottom{padding:0 17px 13px}.more .card-bottom{padding:0 17px 13px}}
+
+.proof.evidence-wide{grid-column:1/-1}.proof.evidence-wide a{aspect-ratio:auto;padding:7px}.proof.evidence-wide img{height:auto;max-height:none;object-fit:contain}.project-card#x402-dominator .preview>img{object-fit:contain}.project-card#multi-omni .preview>img{object-fit:contain}
